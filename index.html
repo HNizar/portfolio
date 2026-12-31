@@ -247,6 +247,9 @@ nav{gap:4px}nav a{padding:9px 14px;border:0;border-radius:99px;font-weight:500}n
 #projects{background:var(--bg);color:var(--ink)}
 .fil button,.arr{border:0;background:var(--tint)}.fil button[aria-pressed=true],.arr:hover{background:var(--ink);color:var(--bg)}
 .arr{border-radius:50%;height:56px}.proj .im{border-radius:var(--r);background:var(--tint)}.proj p{color:var(--soft)}.rail{scrollbar-color:var(--line) transparent}
+.site a{display:block;text-decoration:none}.site .im{display:grid;place-items:center;padding:0 6%;background:radial-gradient(90% 120% at 100% 0,#2b41d8 0,#101a5c 45%,#05060f 100%)}
+.site img{height:auto;border-radius:14px;box-shadow:0 24px 60px #0008}.site p{max-width:52ch}
+.go-site{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}.site a:hover .go-site{background:var(--accent);color:#fff}
 #certs{padding-top:0}#certs .w{gap:16px}#certs .w>div{background:var(--tint);border-radius:var(--r);padding:clamp(24px,3.4vw,44px)}#certs h2{font-size:clamp(30px,3.6vw,48px)}
 .li time{color:var(--soft);font-weight:500}.li b{font-weight:600}
 #contact{background:#000;color:#fff}#contact .w>div>p{color:#c9ccd4}#contact h2{font-size:clamp(44px,6.4vw,92px)}.ways a{text-decoration-color:#ffffff55}
@@ -293,6 +296,9 @@ const SERVICES=[
 {"t":["Manipulation & Automatisation des Données","Data Manipulation & Automation"],"d":["Gestion complète, transformation et intégration via PL/SQL, Python, Java et JavaScript dans divers systèmes métiers. Développement de scripts d'automatisation pour réduire les tâches manuelles et améliorer la fiabilité.","Complete management, transformation and integration via PL/SQL, Python, Java and JavaScript in various business systems. Development of automation scripts to reduce manual tasks and improve reliability."]},
 {"t":["Documentation Technique & Support","Technical Documentation & Support"],"d":["Rédaction de spécifications fonctionnelles détaillées, guides d'utilisation, procédures techniques et documentation d'architecture. Formation des équipes et support continu pour assurer la maintenabilité et l'évolutivité des solutions.","Writing detailed functional specifications, user guides, technical procedures and architecture documentation. Team training and ongoing support to ensure maintainability and scalability of solutions."]}];
 const PROJECTS=[
+{"t":["Bluflint","Bluflint"],"url":"https://bluflint.com/","d":["Site d'une fiduciaire suisse, avec prise de rendez-vous en ligne.","Website for a Swiss fiduciary firm, with online booking."],"tags":["Développement"],"tagsEn":["Development"],"img":"img/3d0b5bc4-127f-4f83-a321-7cc0a8de4d3b.webp"},
+{"t":["KillerPack","KillerPack"],"url":"https://killerpack.fr/","d":["Boutique en ligne d'emballages alimentaires pour les pros de la restauration, à Lille.","Online store for food packaging, for restaurant professionals in Lille."],"tags":["Développement"],"tagsEn":["Development"],"img":"img/ff407e1d-0546-49f5-8fad-4fd24c66f923.webp"},
+{"t":["Papànozzo","Papànozzo"],"url":"https://papanozzo.fr/","d":["Site d'un restaurant de panuozzo et sandwichs italiens halal à Lille, avec drive et click & collect.","Website for a halal panuozzo and Italian sandwich restaurant in Lille, with drive-through and click & collect."],"tags":["Développement"],"tagsEn":["Development"],"img":"img/b4481ea2-0df5-4efe-ab46-96c10f03e7ca.webp"},
 {"t":["ACAPS — Plateforme BI Assurances","ACAPS — Insurance BI Platform"],"tags":["BI","Développement"],"tagsEn":["BI","Development"],"img":"img/work-2.jpg"},
 {"t":["SIG 4 DEV — Système d'Information Géographique","SIG 4 DEV — Geographic Information System"],"tags":["Développement"],"tagsEn":["Development"],"img":"img/work-1.jpg"},
 {"t":["Analyse de Données Marché & Tendances","Market Data & Trends Analysis"],"tags":["BI"],"tagsEn":["BI"],"img":"img/work-3.jpg"},
@@ -376,7 +382,7 @@ $('older').onclick=()=>{allJobs=!allJobs;text();$('older').focus({preventScroll:
 const TAGS=[...new Set(PROJECTS.flatMap(p=>p.tags))],TAGSEN=[...new Set(PROJECTS.flatMap(p=>p.tagsEn))];
 function projects(){
   $('fil').innerHTML=[L?'All':'Tous',...(L?TAGSEN:TAGS)].map((t,i)=>`<button aria-pressed="${i===tag}">${t}</button>`).join('');
-  $('rail').innerHTML=PROJECTS.filter(p=>!tag||p.tags.includes(TAGS[tag-1])).map(p=>`<figure class="proj"><div class="im"><img src="${p.img}" alt="" width="960" height="600"></div><h3>${p.t[L]}</h3><p>${(L?p.tagsEn:p.tags).join(', ')}</p></figure>`).join('');
+  $('rail').innerHTML=PROJECTS.filter(p=>!tag||p.tags.includes(TAGS[tag-1])).map(p=>`<figure class="proj${p.url?' site':''}">${p.url?`<a href="${p.url}" target="_blank" rel="noopener">`:''}<div class="im"><img src="${p.img}" alt="" loading="lazy"></div><h3>${p.t[L]}</h3><p>${p.d?p.d[L]:(L?p.tagsEn:p.tags).join(', ')}</p>${p.url?`<span class="go-site">${L?'Visit the site':'Voir le site'}</span></a>`:''}</figure>`).join('');
 }
 $('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;tag=[...$('fil').children].indexOf(b);const go=()=>{projects();$('rail').scrollLeft=0;$('fil').children[tag].focus({preventScroll:true})};motion&&document.startViewTransition?document.startViewTransition(go):go()};
 const slide=d=>{const r=$('rail'),c=r.firstElementChild;if(c)r.scrollBy({left:d*(c.offsetWidth+24),behavior:motion?'smooth':'auto'})};
