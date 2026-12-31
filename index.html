@@ -208,7 +208,7 @@ footer{background:var(--night);color:#fff;padding:28px 0;font-size:15px}footer .
 <section id="contact"><div class="w">
   <div><h2 data-t="hCt"></h2><p data-t="pCt"></p>
     <div class="ways"><a href="mailto:nizarhattad.pro@outlook.fr">nizarhattad.pro@outlook.fr</a><a href="tel:+33753314191">+33 753 314 191</a><span data-t="place"></span></div></div>
-  <form id="form" action="https://formspree.io/f/xyzzkqrd" method="POST">
+  <form id="form" action="mailto:nizarhattad.pro@outlook.fr" method="POST">
     <label><span data-t="fName"></span><input id="f-name" name="name" autocomplete="name" required></label>
     <label><span data-t="fMail"></span><input id="f-mail" name="email" type="email" autocomplete="email" required></label>
     <label><span data-t="fSub"></span><select id="f-sub" name="subject" required></select></label>
@@ -463,8 +463,12 @@ const dark=matchMedia('(prefers-color-scheme: dark)');
 if(!root.dataset.theme)root.dataset.theme=mem.get('nh-theme')||(dark.matches?'dark':'light');
 $('bTheme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';mem.set('nh-theme',root.dataset.theme)};
 
-/* ---------- Formulaire ---------- */
-$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),m=$('msg');if(b.disabled)return;b.disabled=true;b.classList.add('busy');m.textContent='';
+/* ---------- Formulaire ----------
+   Provisoire : ouvre la messagerie du visiteur. Pour un envoi direct, mettre l'adresse Formspree (https://...) dans action du formulaire. */
+$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),m=$('msg');if(b.disabled)return;
+  if(f.action.startsWith('mailto:')){const d=new FormData(f);location.href=f.action+'?subject='+encodeURIComponent(d.get('subject')+' - '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\r\n\r\n'+d.get('name')+'\r\n'+d.get('email'));
+    m.textContent=L?'Your email app opens with the message ready: just press Send. Nothing opens? Write to me at nizarhattad.pro@outlook.fr.':"Votre messagerie s'ouvre avec le message prêt : il reste à cliquer sur Envoyer. Rien ne s'ouvre ? Écrivez-moi à nizarhattad.pro@outlook.fr.";return}
+  b.disabled=true;b.classList.add('busy');m.textContent='';
   let ok=false;try{ok=(await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})).ok}catch{}
   b.disabled=false;b.classList.remove('busy');
   if(ok)f.reset();
