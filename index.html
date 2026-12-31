@@ -107,39 +107,39 @@ nav a:hover,nav a.on{border-color:var(--sun)}
 <style>
 #experience{background:var(--tint)}
 #experience .intro{margin:18px 0 26px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 15px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;font-size:15px;font-weight:550}
-.chips button:hover{border-color:var(--link)}.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--night)}
-#found{min-height:28px;margin:16px 0 20px;font-weight:600;font-size:15px}
-.axis,.track{position:relative}
-.axis{height:26px;margin-left:300px;font-size:13px;color:var(--soft)}.axis span{position:absolute}
-.job{border-top:1px solid var(--line)}
-.job>button{display:grid;grid-template-columns:300px minmax(0,1fr);width:100%;align-items:center;text-align:left;background:none;border:0;padding:10px 0;min-height:58px}
-.job b{display:block;font-size:17px;line-height:1.25}.job small{color:var(--soft);font-size:14px}
-.job .n{padding-right:18px}
-.track{height:26px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
-.bar{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px;min-width:7px;overflow:hidden}
-[data-theme=dark] .bar{background:#6873ff}
-.motion .bar{transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.9,.3,1),background .25s}
-.motion .in .bar{transform:none}
-.job>button:hover .bar,.job.open .bar{background:var(--coral)}
-.job.now .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#ffffff66 10px 16px)}
-.motion .job.now .bar::after{animation:run .7s linear infinite}@keyframes run{from{background-position:0 0}to{background-position:16px 0}}
-.filter .job:not(.hit)>button{opacity:.45}.filter .job.hit .bar{background:var(--sun)}
-:root:not([data-theme=dark]) .filter .job.hit .bar{box-shadow:inset 0 0 0 2px var(--night)}
-.motion .job>button{transition:opacity .3s}
-.more{display:grid;grid-template-rows:0fr;visibility:hidden}.open .more{grid-template-rows:1fr;visibility:visible}
-.motion .more{transition:grid-template-rows .35s,visibility .35s}
-.more>div{overflow:hidden}.more p{margin:4px 0 24px 300px}
+.xp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);margin-top:48px}
+.now{position:sticky;top:112px;align-self:start}
+.yr{display:flex;height:1em;overflow:hidden;font-size:clamp(110px,14.5vw,208px);font-weight:700;line-height:1;letter-spacing:-.07em;margin-left:-.04em;font-variant-numeric:tabular-nums}
+.yr i{display:block;font-style:normal;height:1em}.yr i span{display:block;height:1em}.motion .yr i{transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.co-list{position:relative;margin-top:30px;padding-left:24px;display:grid;justify-items:start}
+.co-list::before,.co-list::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:9px;background:var(--line)}
+.co-list::after{background:var(--accent);transform:scaleY(var(--p,0));transform-origin:top}
+.co-list button{border:0;background:none;padding:0;min-height:38px;text-align:left;color:var(--soft);font-weight:600;font-size:17px}
+.co-list button:hover{color:var(--ink)}.co-list .on{color:var(--ink);font-size:22px;letter-spacing:-.02em}
+.motion .co-list button{transition:color .3s,font-size .35s}
+#jobs{display:grid;gap:18px}
+.job{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.job::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(90% 120% at 100% 0,#2b41d8 0,#101a5c 45%,#05060f 100%)}
+.job.on{color:#fff}.job.on::before{opacity:1}
+.job.old{display:none}.all .job.old{display:block}
+.job .top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.job .top b{padding:3px 12px;border-radius:99px;background:#fff;color:#000;font-size:13px}
+.job h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin-top:14px}.job .role{font-size:18px;font-weight:600;margin-top:6px}
+.job ul{margin:18px 0 0;padding:0;list-style:none}.job li{position:relative;padding:5px 0 5px 24px;max-width:62ch}
+.job li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:3px;background:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.stack span{background:var(--tint);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:500}
+.job.on .top{color:#c9d0ff}.job.on li::before{background:#8ea0ff}.job.on .stack span{background:#ffffff24}
+.motion .job{opacity:0;transform:translateY(70px) scale(.96);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1),color .4s}.motion .job::before{transition:opacity .5s}
+.motion .job.in{opacity:1;transform:none}
+.motion .job li,.motion .stack span{opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms + 150ms)}
+.motion .stack span{transform:scale(.6)}.motion .job.in li,.motion .job.in .stack span{opacity:1;transform:none}
+#older{margin-top:18px;background:var(--ink);color:var(--bg);justify-self:start}
 .also{margin-top:28px;color:var(--soft);max-width:none}
-@media(max-width:860px){.axis{margin-left:0}.job>button{grid-template-columns:1fr;gap:8px;padding:14px 0}.track{height:16px;width:100%}.more p{margin-left:0}.axis span:nth-child(even){display:none}}
+@media(max-width:860px){.xp{grid-template-columns:1fr;gap:16px;margin-top:20px}.now{top:64px;z-index:2;background:var(--tint);padding:12px 0;display:flex;align-items:center;gap:18px}.yr{font-size:64px;flex:none}.co-list{margin:0;flex:1;padding:0 0 10px}.co-list button{display:none}.co-list .on{display:block;font-size:18px;min-height:30px}.co-list::before,.co-list::after{top:auto;width:100%;height:4px}.co-list::after{transform:scaleX(var(--p,0));transform-origin:left}}
 </style>
 <section id="experience"><div class="w">
   <h2 data-t="hExp"></h2><p class="intro" data-t="pExp"></p>
-  <div class="chips" id="chips"></div>
-  <p id="found" aria-live="polite"></p>
-  <div class="axis" id="axis"></div>
-  <div id="jobs"></div>
+  <div class="xp"><div class="now"><div class="yr" id="yr" aria-hidden="true"></div><div class="co-list" id="coList"></div></div><div><div id="jobs"></div><button class="btn" id="older"></button></div></div>
   <p class="also" id="also"></p>
 </div></section>
 
@@ -240,15 +240,7 @@ nav{gap:4px}nav a{padding:9px 14px;border:0;border-radius:99px;font-weight:500}n
 .stages{gap:8px}.stages button{border-top-width:2px;border-color:#ffffff33;color:#a9adb8;font-weight:600}.stages button::before{top:-2px;height:2px}.stages .on{color:#fff}#cap{color:#c9ccd4}
 .pic{border-radius:var(--r);background:linear-gradient(160deg,#7c90ff,#3f5bff 55%,#1b2a8f)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums div{background:var(--tint);border-radius:22px;padding:22px}.nums b{color:var(--ink);font-weight:700;font-size:clamp(34px,4vw,52px);letter-spacing:-.05em}
-.chips button,.fil button{border:0;border-radius:99px;padding:0 18px;font-weight:500}
-.chips button:hover{background:var(--line)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#jobs{background:var(--bg);border-radius:var(--r);padding:10px 28px}
-.axis{margin:0 28px 0 328px}.job:first-child{border:0}.job b{font-weight:600}
-.track{height:14px;background:var(--tint);border-radius:99px}
-.bar,[data-theme=dark] .bar{background:var(--ink);border-radius:99px;min-width:14px}
-.job>button:hover .bar,.job.open .bar,.filter .job.hit .bar{background:var(--accent)}
-.filter .job:not(.hit) .bar{background:var(--ink)}
-:root:not([data-theme=dark]) .filter .job.hit .bar{box-shadow:none}
+.fil button{border:0;border-radius:99px;padding:0 18px;font-weight:500}
 #services{background:#000}
 .srv{gap:16px}.srv>div{background:var(--card);border-radius:var(--r);padding:32px}.srv p{color:#a9adb8}
 .srv .b{fill:#565b68}.srv .c{fill:#5f78ff}.srv .l{stroke:#565b68}
@@ -261,30 +253,30 @@ nav{gap:4px}nav a{padding:9px 14px;border:0;border-radius:99px;font-weight:500}n
 form{background:var(--card);border-radius:var(--r);padding:clamp(20px,2.6vw,36px)}label{color:#c9ccd4;font-weight:500}
 form input,form select,form textarea{border:1px solid #6f7480;border-radius:16px;background:#232529;color:#fff;color-scheme:dark}
 #contact :focus-visible{outline-color:#8ea0ff}.motion #send.busy::after{background:var(--accent)}
-@media(max-width:860px){.axis{margin-left:20px;margin-right:20px}#jobs{padding:6px 20px}}
 @media(max-width:600px){h2{font-size:40px}.nums{gap:8px}.nums div{padding:16px 14px}.nums span{font-size:13px;line-height:1.35}.srv>div{padding:26px}}
 </style>
 <script>
 {
 // Pour modifier un texte : [français, anglais]
 const JOBS=[
-{"from":[2025,10],"to":null,"when":["Oct. 2025 – Présent","Oct. 2025 – Present"],"role":["Analyste de Données","Data Analyst"],"co":"Auchan Retail, Lille","txt":["En cours...","In progress..."]},
-{"from":[2025,5],"to":[2025,10],"when":["Mai 2025 – Oct. 2025","May 2025 – Oct. 2025"],"role":["Expert Data & Référent Technique","Data Expert & Technical Lead"],"co":"WeVii, Lille & Paris","txt":["Développement d'une plateforme RH Tech : conception d'un pipeline de données scalable (Formulaire → API → Snowflake), implémentation d'un modèle BERT pour similarité sémantique, création d'interface Streamlit interactive. Résultat : réduction 80% du sourcing manuel, précision >90%. Stack : Python, Snowflake, Streamlit, BERT, N8N, Flask.","Development of HR Tech platform: design of scalable data pipeline (Form → API → Snowflake), BERT model implementation for semantic similarity, interactive Streamlit interface creation. Result: 80% reduction in manual sourcing, >90% accuracy. Stack: Python, Snowflake, Streamlit, BERT, N8N, Flask."]},
-{"from":[2025,5],"to":[2025,10],"when":["Mai 2025 – Oct. 2025","May 2025 – Oct. 2025"],"role":["Expert Data","Data Expert"],"co":"Exotec, Lille","txt":["Migration vers SAP : préparation et gestion des fichiers d'objets destinés à l'importation. Développement de scripts Python d'automatisation pour la génération et le formatage des fichiers, assurant conformité et sécurité de la migration.","SAP migration: preparation and management of object files for import. Development of Python automation scripts for file generation and formatting, ensuring compliance and migration security."]},
-{"from":[2023,3],"to":[2025,4],"when":["Mar. 2023 – Avr. 2025","Mar. 2023 – Apr. 2025"],"role":["Chef de Projet Décisionnel","Decisional Project Manager"],"co":"ANR (Agence Nationale de la Recherche), Paris","txt":["Responsable de la gestion et du développement des processus ETL en environnement SAP BusinessObjects et PL/SQL. Réalisation de flux ETL natifs, collaboration avec l'équipe métier pour l'analyse des besoins, suivi JIRA et coordination inter-équipes techniques et métier.","Responsible for management and development of ETL processes in SAP BusinessObjects and PL/SQL environment. Native ETL flow realization, collaboration with business team for needs analysis, JIRA tracking and inter-team coordination."]},
-{"from":[2022,3],"to":[2025,4],"when":["Mar. 2022 – Avr. 2025","Mar. 2022 – Apr. 2025"],"role":["Analyste de Données (CDI)","Data Analyst (Full-time)"],"co":"Inetum (ESN), Lille","txt":["Consultant data mobilisé sur des missions à forte valeur ajoutée pour clients grands comptes. Participation à la conception et déploiement de pipelines ETL/ELT robustes, développement de procédures SQL/PL-SQL (Oracle, SQL Server), création de dashboards Power BI et Qlik Sense, intégration multi-systèmes (ERP, bases Oracle, outils BI), automatisation en Python.","Data consultant mobilized on high-value missions for major account clients. Participation in design and deployment of robust ETL/ELT pipelines, development of SQL/PL-SQL procedures (Oracle, SQL Server), creation of Power BI and Qlik Sense dashboards, multi-system integration (ERP, Oracle databases, BI tools), Python automation."]},
-{"from":[2022,3],"to":[2023,2],"when":["Mar. 2022 – Fév. 2023","Mar. 2022 – Feb. 2023"],"role":["Data Analyst (CDI)","Data Analyst (Full-time)"],"co":"BNP Paribas Cardif, Lille","txt":["Contribution à la modernisation des systèmes de traitement de données d'assurance. Conception et optimisation de workflows ETL avec Informatica, développement de procédures stockées PL/SQL, création de tableaux de bord Qlik Sense, refonte des pipelines pour réduire les temps de traitement et améliorer la fiabilité.","Contribution to modernization of insurance data processing systems. Design and optimization of ETL workflows with Informatica, development of PL/SQL stored procedures, creation of Qlik Sense dashboards, pipeline redesign to reduce processing times and improve reliability."]},
-{"from":[2021,6],"to":[2021,12],"when":["Juin 2021 – Déc. 2021","June 2021 – Dec. 2021"],"role":["Data Scientist (Stage)","Data Scientist (Internship)"],"co":"IMT Lille Douai","txt":["Traitement et intégration de données historiques 60+ ans. Nettoyage et transformation avec Python (Pandas, NumPy), intégration SQL Server avec SSIS, création de rapports Power BI pour l'exploration et l'analyse par les équipes métiers.","Processing and integration of 60+ years of historical data. Cleaning and transformation with Python (Pandas, NumPy), SQL Server integration with SSIS, creation of Power BI reports for exploration and analysis by business teams."]},
-{"from":[2020,2],"to":[2020,7],"when":["Fév. 2020 – Juil. 2020","Feb. 2020 – July 2020"],"role":["Consultant BI (Stage)","BI Consultant (Internship)"],"co":"ACAPS (Autorité Régulation Assurances), Rabat","txt":["Conception d'un outil applicatif de gestion du parc informatique décisionnel. Analyse des besoins, modélisation des données, développement en Python avec interface SQL Server, création de tableaux de bord de suivi. Projet de fin d'études.","Design of application tool for managing decisional IT infrastructure. Needs analysis, data modeling, Python development with SQL Server interface, creation of tracking dashboards. Graduation project."]},
-{"from":[2019,2],"to":[2019,3],"when":["Fév. 2019 – Mar. 2019","Feb. 2019 – Mar. 2019"],"role":["Développeur Web (Freelance)","Web Developer (Freelance)"],"co":"LMR, Lille","txt":["Développement d'une application e-commerce WordPress. Personnalisation du thème en PHP, HTML, CSS, JavaScript, intégration de plugins de paiement, optimisation UX et responsive design.","Development of WordPress e-commerce application. Theme customization in PHP, HTML, CSS, JavaScript, payment plugin integration, UX optimization and responsive design."]},
-{"from":[2018,2],"to":[2018,6],"when":["Fév. 2018 – Juin 2018","Feb. 2018 – June 2018"],"role":["Développeur Applications (Stage)","Application Developer (Internship)"],"co":"OLIOC, Rabat","txt":["Développement d'une application web de gestion d'entreprise avec WordPress. Conception du front-end et back-end (PHP, HTML5, CSS3, JavaScript), mise en place de modules pour gestion des clients, produits, ventes et rapports.","Development of WordPress business management web application. Front-end and back-end design (PHP, HTML5, CSS3, JavaScript), implementation of modules for customer, product, sales and report management."]},
-{"from":[2017,2],"to":[2017,5],"when":["Fév. 2017 – Mai 2017","Feb. 2017 – May 2017"],"role":["Technicien Sécurité (Stage)","Security Technician (Internship)"],"co":"DGAPR (Délégation Générale Administration Pénitentiaire), Rabat","txt":["Surveillance et administration d'un parc informatique critiques. Mise en place et gestion de l'outil de supervision Shinken, administration Debian 8, suivi des alertes et rapports de performance.","Monitoring and administration of critical IT infrastructure. Implementation and management of Shinken monitoring tool, Debian 8 administration, alert tracking and performance reporting."]}];
-const SKILLS=["Python","SQL / PL-SQL","Java","PHP","JavaScript","Power BI","Qlik Sense / QlikView","Tableau","SAP BusinessObjects","Azure","AWS","Google Cloud","Snowflake","Oracle DB","SQL Server","MongoDB","Informatica","Talend","SSIS","N8N","Streamlit","Flask","Git","Docker","JIRA","Agile / Scrum","Machine Learning (TensorFlow, Keras, Scikit-learn)"];
+{when:["Oct. 2025 – Présent","Oct. 2025 – Present"],now:1,role:["Analyste de Données","Data Analyst"],co:"Auchan Retail, Lille",txt:[[],[]],stack:[]},
+{when:["Mai 2025 – Oct. 2025","May 2025 – Oct. 2025"],role:["Expert Data & Référent Technique","Data Expert & Technical Lead"],co:"WeVii, Lille & Paris",txt:[["Développement d'une plateforme RH Tech","Conception d'un pipeline de données scalable (Formulaire → API → Snowflake)","Implémentation d'un modèle BERT pour la similarité sémantique","Création d'une interface Streamlit interactive","Résultat : 80 % de sourcing manuel en moins, précision supérieure à 90 %"],["Development of an HR Tech platform","Design of a scalable data pipeline (Form → API → Snowflake)","Implementation of a BERT model for semantic similarity","Creation of an interactive Streamlit interface","Result: 80% less manual sourcing, over 90% accuracy"]],stack:["Python","Snowflake","Streamlit","BERT","N8N","Flask"]},
+{when:["Mai 2025 – Oct. 2025","May 2025 – Oct. 2025"],role:["Expert Data","Data Expert"],co:"Exotec, Lille",txt:[["Migration vers SAP : préparation et gestion des fichiers d'objets à importer","Scripts Python pour automatiser la génération et le formatage des fichiers","Conformité et sécurité de la migration"],["SAP migration: preparation and management of object files for import","Python scripts to automate file generation and formatting","Migration compliance and security"]],stack:["Python","SAP"]},
+{when:["Mar. 2023 – Avr. 2025","Mar. 2023 – Apr. 2025"],role:["Chef de Projet Décisionnel","Decisional Project Manager"],co:"ANR (Agence Nationale de la Recherche), Paris",txt:[["Gestion et développement des processus ETL","Réalisation de flux ETL natifs","Analyse des besoins avec l'équipe métier","Suivi JIRA et coordination entre équipes techniques et métier"],["Management and development of ETL processes","Creation of native ETL flows","Needs analysis with the business team","JIRA tracking and coordination between technical and business teams"]],stack:["SAP BusinessObjects","PL/SQL","JIRA"]},
+{when:["Mar. 2022 – Avr. 2025","Mar. 2022 – Apr. 2025"],role:["Analyste de Données (CDI)","Data Analyst (Full-time)"],co:"Inetum (ESN), Lille",txt:[["Consultant data sur des missions pour des clients grands comptes","Conception et déploiement de pipelines ETL/ELT robustes","Développement de procédures SQL et PL/SQL","Création de dashboards Power BI et Qlik Sense","Intégration multi-systèmes (ERP, bases Oracle, outils BI) et automatisation en Python"],["Data consultant on missions for major account clients","Design and deployment of robust ETL/ELT pipelines","Development of SQL and PL/SQL procedures","Creation of Power BI and Qlik Sense dashboards","Multi-system integration (ERP, Oracle databases, BI tools) and Python automation"]],stack:["Python","PL/SQL","Oracle","SQL Server","Power BI","Qlik Sense"]},
+{when:["Mar. 2022 – Fév. 2023","Mar. 2022 – Feb. 2023"],role:["Data Analyst (CDI)","Data Analyst (Full-time)"],co:"BNP Paribas Cardif, Lille",txt:[["Modernisation des systèmes de traitement de données d'assurance","Conception et optimisation de workflows ETL avec Informatica","Développement de procédures stockées PL/SQL","Création de tableaux de bord Qlik Sense","Refonte des pipelines pour réduire les temps de traitement et gagner en fiabilité"],["Modernization of insurance data processing systems","Design and optimization of ETL workflows with Informatica","Development of PL/SQL stored procedures","Creation of Qlik Sense dashboards","Pipeline redesign to cut processing times and improve reliability"]],stack:["Informatica","PL/SQL","Qlik Sense"]},
+{when:["Juin 2021 – Déc. 2021","June 2021 – Dec. 2021"],role:["Data Scientist (Stage)","Data Scientist (Internship)"],co:"IMT Lille Douai",txt:[["Traitement et intégration de plus de 60 ans de données historiques","Nettoyage et transformation avec Python","Intégration dans SQL Server avec SSIS","Rapports Power BI pour les équipes métiers"],["Processing and integration of 60+ years of historical data","Cleaning and transformation with Python","Integration into SQL Server with SSIS","Power BI reports for business teams"]],stack:["Python","Pandas","NumPy","SQL Server","SSIS","Power BI"]},
+{when:["Fév. 2020 – Juil. 2020","Feb. 2020 – July 2020"],role:["Consultant BI (Stage)","BI Consultant (Internship)"],co:"ACAPS (Autorité Régulation Assurances), Rabat",txt:[["Projet de fin d'études : outil de gestion du parc informatique décisionnel","Analyse des besoins et modélisation des données","Développement en Python avec interface SQL Server","Création de tableaux de bord de suivi"],["Graduation project: management tool for decisional IT infrastructure","Needs analysis and data modeling","Python development with SQL Server interface","Creation of tracking dashboards"]],stack:["Python","SQL Server"]},
+{when:["Fév. 2019 – Mar. 2019","Feb. 2019 – Mar. 2019"],role:["Développeur Web (Freelance)","Web Developer (Freelance)"],co:"LMR, Lille",txt:[["Développement d'un site e-commerce WordPress","Personnalisation du thème et plugins de paiement","Optimisation UX et responsive design"],["Development of a WordPress e-commerce site","Theme customization and payment plugins","UX optimization and responsive design"]],stack:["WordPress","PHP","HTML","CSS","JavaScript"]},
+{when:["Fév. 2018 – Juin 2018","Feb. 2018 – June 2018"],role:["Développeur Applications (Stage)","Application Developer (Internship)"],co:"OLIOC, Rabat",txt:[["Développement d'une application web de gestion d'entreprise","Conception du front-end et du back-end","Modules clients, produits, ventes et rapports"],["Development of a business management web application","Front-end and back-end design","Customer, product, sales and report modules"]],stack:["WordPress","PHP","HTML5","CSS3","JavaScript"]},
+{when:["Fév. 2017 – Mai 2017","Feb. 2017 – May 2017"],role:["Technicien Sécurité (Stage)","Security Technician (Internship)"],co:"DGAPR (Délégation Générale Administration Pénitentiaire), Rabat",txt:[["Surveillance et administration d'un parc informatique critique","Mise en place de l'outil de supervision Shinken","Suivi des alertes et rapports de performance"],["Monitoring and administration of critical IT infrastructure","Setup of the Shinken monitoring tool","Alert tracking and performance reports"]],stack:["Shinken","Debian 8"]}];
+const SKILLS=["Python","SQL / PL-SQL","Java","PHP","JavaScript","Power BI","Qlik Sense / QlikView","Tableau","SAP BusinessObjects","Azure","AWS","Google Cloud","Snowflake","Oracle DB","SQL Server","MongoDB","Informatica","Talend","Kafka","SSIS","N8N","Streamlit","Flask","Git","Docker","JIRA","Agile / Scrum","Machine Learning (TensorFlow, Keras, Scikit-learn)"];
 const EDU=[
 {"y":"2020 – 2021","t":["Master 2 en Sciences Informatiques — Intelligence Artificielle","Master 2 in Computer Science — Artificial Intelligence"],"s":"Université d'Artois, Lens"},
 {"y":"2017 – 2019","t":["Cycle Ingénieur en Génie Informatique — Business Intelligence (Bac+5)","Engineering Degree in Computer Science — Business Intelligence (Bac+5)"],"s":"ISMAGI Rabat"},
 {"y":"2015 – 2017","t":["DUT Techniques Des Réseaux & Sécurité Informatique","DUT in Network Techniques & IT Security"],"s":"ISTA NTIC"}];
 const CERTS=[
+{"y":"2026","t":"Apache Kafka"},
 {"y":"2020","t":"Scrum Foundation Professional Certificate"},
 {"y":"2020","t":"Microsoft Certified — Programming Using Python"},
 {"y":"2020","t":"Microsoft Certified — Programming Using Java"},
@@ -313,11 +305,11 @@ const CT=["Disponible pour des CDI, missions freelance, projets intéressants ou
 const T={role:["Data Engineer & Analyst","Data Engineer & Analyst"],lead:LEAD,bio:BIO,pCt:CT,
 cv:["Télécharger le CV","Download my CV"],write:["Me contacter","Contact me"],avail:["Disponible pour CDI et missions freelance","Available for full-time and freelance work"],
 hAbout:["Qui suis-je ?","Who am I?"],hExp:["Expériences professionnelles","Work experience"],
-pExp:["Choisissez une compétence pour voir où je l'ai utilisée, ou ouvrez une ligne pour le détail.","Pick a skill to see where I used it, or open a row for the details."],
+pExp:["De la donnée brute à la décision, poste par poste.","From raw data to decisions, role by role."],
 hSrv:["Ce que je propose","What I offer"],hPrj:["Projets réalisés","Projects"],hEdu:["Formation","Education"],hCert:["Certifications","Certifications"],hCt:["Travaillons ensemble","Let's work together"],
 place:["Lille, France (hybride)","Lille, France (hybrid)"],fName:["Votre nom","Your name"],fMail:["Votre email","Your email"],fSub:["Objet du message","Subject"],fMsg:["Votre message","Your message"],send:["Envoyer le message","Send message"]};
 const NAV=[["about","À propos","About"],["experience","Expériences","Experience"],["services","Services","Services"],["projects","Projets","Projects"],["certs","Certifications","Certifications"],["contact","Contact","Contact"]];
-const STATS=[[6,"années d'expertise","years of expertise"],[15,"projets data livrés","data projects delivered"],[8,"certifications","certifications"]];
+const STATS=[[6,"années d'expertise","years of expertise"],[15,"projets data livrés","data projects delivered"],[9,"certifications","certifications"]];
 const STAGES=[["Brut","Raw","Les données arrivent en vrac, de partout.","Data arrives in a mess, from everywhere."],["Nettoyer","Clean","Triées, typées, rangées en lignes et colonnes.","Sorted, typed, set in rows and columns."],["Intégrer","Integrate","Plusieurs sources, un seul flux.","Several sources, a single flow."],["Visualiser","Visualise","Un dashboard qui aide à décider.","A dashboard that helps people decide."]];
 const SUBJ=[["Entretien pour un CDI","Full-time job interview"],["Projet en freelance","Freelance project"],["Question technique","Technical question"],["Collaboration","Collaboration"],["Autre","Other"]];
 // Mots cherchés dans le texte des expériences pour chaque compétence
@@ -332,15 +324,16 @@ const GLYPHS=[
 
 const $=i=>document.getElementById(i),root=document.documentElement;
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-let L=mem.get('nh-lang')==='en'?1:0,skill=null,tag=0,stage=0,auto=true,touched=0,motion;
-const opened=new Set([1]);
+let L=mem.get('nh-lang')==='en'?1:0,tag=0,stage=0,auto=true,touched=0,motion;
 
 /* ---------- Textes ---------- */
-const uses=s=>JOBS.map((j,i)=>(FIND[s]||new RegExp(s.replace(/[.*+?()]/g,'\\$&'),'i')).test(j.txt[0]+j.role[0])?i:-1).filter(i=>i>=0);
+const uses=s=>JOBS.map((j,i)=>(FIND[s]||new RegExp(s.replace(/[.*+?()]/g,'\\$&'),'i')).test([...j.txt[0],...j.stack,j.role[0]].join(' | '))?i:-1).filter(i=>i>=0);
 const used=SKILLS.filter(s=>uses(s).length),rest=SKILLS.filter(s=>!uses(s).length);
 const short=s=>s.replace(/ \(.*/,'');
-const Y0=2017,now=new Date(),nowM=(now.getFullYear()-Y0)*12+now.getMonth()+1,span=Math.max(120,Math.ceil(nowM/12)*12);
-const pos=([y,m])=>(y-Y0)*12+m-1;
+const now=new Date();
+const MAIN=6; // postes affichés avant « Voir mes débuts »
+let allJobs=false,cur=-1;
+const name=j=>j.co.split(/ \(|, /)[0];
 
 function text(){
   root.lang=L?'en':'fr';
@@ -349,10 +342,11 @@ function text(){
   $('bLang').textContent=L?'FR':'EN';$('bLang').setAttribute('aria-label',L?'Passer le site en français':'Switch to English');
   $('bTheme').setAttribute('aria-label',L?'Light or dark theme':'Thème clair ou sombre');
   $('nums').innerHTML=STATS.map(s=>`<div><b data-n="${s[0]}">${s[0]}+</b><span>${s[1+L]}</span></div>`).join('');
-  $('chips').innerHTML=used.map(s=>`<button data-s="${s}" aria-pressed="${s===skill}">${short(s)}</button>`).join('');
   $('also').textContent=(L?'Also in my toolbox: ':'Aussi dans ma boîte à outils : ')+rest.map(short).join(', ')+'.';
-  $('axis').innerHTML=Array.from({length:span/12},(_,i)=>`<span style="left:${i*1200/span}%">${Y0+i}</span>`).join('');
-  $('jobs').innerHTML=JOBS.map((j,i)=>{const a=pos(j.from),b=j.to?pos(j.to)+1:nowM;return `<div class="job${j.to?'':' now'}${opened.has(i)?' open':''}"><button aria-expanded="${opened.has(i)}" aria-controls="job${i}"><span class="n"><b>${j.role[L]}</b><small>${j.co}<br>${j.when[L]}</small></span><span class="track"><span class="bar" style="left:${a*100/span}%;width:${(b-a)*100/span}%;transition-delay:${i*40}ms"></span></span></button><div class="more" id="job${i}"><div><p>${j.txt[L]}</p></div></div></div>`}).join('');
+  $('yr').innerHTML='<i>'.repeat(4).replace(/<i>/g,'<i>'+[...'0123456789'].map(d=>'<span>'+d+'</span>').join('')+'</i>');
+  $('coList').innerHTML=JOBS.map((j,i)=>`<button${i>=MAIN&&!allJobs?' hidden':''}>${name(j)}</button>`).join('');
+  $('jobs').innerHTML=JOBS.map((j,i)=>{let n=0;return `<article class="job${i>=MAIN?' old':''}"><div class="top"><span>${j.when[L]}</span>${j.now?`<b>${L?'Current role':'Poste actuel'}</b>`:''}</div><h3>${name(j)}</h3><p class="role">${j.role[L]}, ${j.co.split(', ').pop()}</p>${j.txt[L].length?`<ul>${j.txt[L].map(t=>`<li style="--i:${n++}">${t}</li>`).join('')}</ul>`:''}${j.stack.length?`<div class="stack">${j.stack.map(t=>`<span style="--i:${n++}">${t}</span>`).join('')}</div>`:''}</article>`}).join('');
+  $('jobs').classList.toggle('all',allJobs);$('older').textContent=allJobs?(L?'Show less':'Réduire'):(L?`See my early days (${JOBS.length-MAIN})`:`Voir mes débuts (${JOBS.length-MAIN})`);$('older').setAttribute('aria-expanded',allJobs);cur=-1;
   $('srv').innerHTML=SERVICES.map((s,i)=>`<div><svg viewBox="0 0 210 110" aria-hidden="true">${GLYPHS[i]}</svg><h3>${s.t[L]}</h3><p>${s.d[L]}</p></div>`).join('');
   $('edu').innerHTML=EDU.map(e=>`<div class="li"><time>${e.y}</time><div><b>${e.t[L]}</b><small>${e.s}</small></div></div>`).join('');
   $('cert').innerHTML=[...CERTS].sort((a,b)=>b.y-a.y).map(e=>`<div class="li"><time>${e.y}</time><b>${e.t}</b></div>`).join('');
@@ -361,19 +355,22 @@ function text(){
   $('stages').innerHTML=STAGES.map(s=>`<button>${s[L]}</button>`).join('');
   $('prev').setAttribute('aria-label',L?'Previous project':'Projet précédent');$('next').setAttribute('aria-label',L?'Next project':'Projet suivant');$('rail').setAttribute('aria-label',T.hPrj[L]);
   $('copy').textContent=`© ${now.getFullYear()} Nizar Hattad`;
-  projects();lit();showStage();watch();label();
+  projects();showStage();watch();label();follow();
 }
 
-/* ---------- Parcours ---------- */
-function lit(){
-  const hit=skill?uses(skill):[];
-  $('jobs').classList.toggle('filter',!!skill);
-  [...$('jobs').children].forEach((e,i)=>e.classList.toggle('hit',hit.includes(i)));
-  [...$('chips').children].forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===skill));
-  $('found').textContent=skill?`${short(skill)} : ${hit.length} ${L?'role':'expérience'}${hit.length>1?'s':''} ${L?'of':'sur'} ${JOBS.length}`.replace(' :',L?':':' :'):'';
+/* ---------- Parcours : la carte au milieu de l'écran s'allume, l'année suit ---------- */
+function follow(){
+  const y=innerHeight*.52,cs=[...$('jobs').children].slice(0,allJobs?JOBS.length:MAIN),b=$('jobs').getBoundingClientRect();
+  let i=0;cs.forEach((c,k)=>{if(c.offsetTop-$('jobs').offsetTop+b.top<=y)i=k});
+  $('coList').style.setProperty('--p',Math.min(1,Math.max(0,(y-b.top)/b.height)));
+  if(i===cur)return;cur=i;
+  [...$('jobs').children].forEach((c,k)=>c.classList.toggle('on',k===i));[...$('coList').children].forEach((c,k)=>c.classList.toggle('on',k===i));
+  const d=JOBS[i].when[0].match(/\d{4}/)[0];[...$('yr').children].forEach((e,k)=>e.style.transform=`translateY(-${d[k]}em)`);
 }
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b){skill=skill===b.dataset.s?null:b.dataset.s;lit()}};
-$('jobs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=b.parentNode,i=[...$('jobs').children].indexOf(j),o=j.classList.toggle('open');b.setAttribute('aria-expanded',o);o?opened.add(i):opened.delete(i)};
+let tick=0;const onScroll=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;follow()})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+$('coList').onclick=e=>{const i=[...$('coList').children].indexOf(e.target);if(i>=0)$('jobs').children[i].scrollIntoView({block:'center'})};
+$('older').onclick=()=>{allJobs=!allJobs;text();$('older').focus({preventScroll:true});if(!allJobs)$('jobs').children[MAIN-1].scrollIntoView({block:'center'})};
 
 /* ---------- Projets ---------- */
 const TAGS=[...new Set(PROJECTS.flatMap(p=>p.tags))],TAGSEN=[...new Set(PROJECTS.flatMap(p=>p.tagsEn))];
@@ -390,8 +387,8 @@ $('rail').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preve
 const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
   if(e.target.id==='nums'&&motion&&!seen.has(e.target)){seen.add(e.target);const t0=performance.now(),bs=[...e.target.querySelectorAll('b')];
-    (function up(t){const k=Math.min(1,Math.max(0,(t-t0)/1100)),z=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(b.dataset.n*z)+'+');if(k<1)requestAnimationFrame(up)})(t0)}}),{threshold:.35});
-function watch(){document.querySelectorAll('h2,.job>button,#nums,.srv>div').forEach(e=>io.observe(e))}
+    (function up(t){const k=Math.min(1,Math.max(0,(t-t0)/1100)),z=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(b.dataset.n*z)+'+');if(k<1)requestAnimationFrame(up)})(t0)}}),{threshold:.12});
+function watch(){document.querySelectorAll('h2,#nums,.srv>div,.job').forEach(e=>io.observe(e))}
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
 document.querySelectorAll('section').forEach(s=>spy.observe(s));
 
