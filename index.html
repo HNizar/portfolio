@@ -6,9 +6,8 @@
 <title>Nizar Hattad, Data Engineer &amp; Analyst</title>
 <meta name="description" content="Nizar Hattad, Data Engineer et Analyst à Lille : pipelines ETL/ELT, Business Intelligence et cloud. Parcours, projets, certifications et contact.">
 <meta name="claude:search" content="Site portfolio de Nizar Hattad, data engineer et analyst à Lille. L'accueil montre un nuage de points qui se range en tableau, en flux puis en dashboard. On y explore le parcours par compétence, les services, les projets et un formulaire de contact, en français ou en anglais.">
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Les animations ne tournent que si <html> porte la classe "motion" (voir le script en bas de page). */
 :root{color-scheme:light;--blue:#1d2bff;--sun:#ffd21f;--coral:#ff6a52;--night:#0d1033;--bg:#fff;--ink:#0d1033;--soft:#4b4f75;--line:#d5d8ee;--tint:#eef0ff;--link:#1d2bff}
@@ -220,6 +219,51 @@ footer{background:var(--night);color:#fff;padding:28px 0;font-size:15px}footer .
 </div></section>
 <footer><div class="w"><span id="copy"></span><a href="https://linkedin.com/in/hattad-nizar-73292a18a/">LinkedIn</a><a href="https://github.com/hnizar">GitHub</a></div></footer>
 
+<style>
+/* ===== Thème : noir, blanc, un seul bleu ===== */
+:root{--accent:#3f5bff;--card:#17181b;--blue:#000;--night:#000;--sun:#fff;--coral:#3f5bff;--bg:#fff;--ink:#0a0a0b;--soft:#656970;--line:#e3e4e8;--tint:#f4f5f7;--link:#3f5bff;--r:28px}
+:root[data-theme=dark]{--bg:#000;--ink:#fff;--soft:#9a9ea6;--line:#2b2d32;--tint:#0d0e10;--link:#8ea0ff}
+h1,h2,h3,header .logo,.nums b{font-family:"Instrument Sans",system-ui,sans-serif;font-stretch:normal}
+h2,#certs h2{font-size:clamp(38px,5.6vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.motion h2,.motion .srv>div{font-stretch:normal;opacity:0;transform:translateY(36px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.motion h2.in,.motion .srv>div.in{font-stretch:normal;opacity:1;transform:none}
+h3{letter-spacing:-.02em}
+.btn{border-radius:99px;border:0;background:#ffffff24;min-height:54px;padding:0 28px;font-weight:600}
+.btn.full,#send{background:#fff;color:#000}.btn:hover{background:#ffffff3d}.btn.full:hover,#send:hover{background:#dcdee4}
+header{background:#000}
+header .logo{font-weight:700;font-size:21px;letter-spacing:-.03em}
+nav{gap:4px}nav a{padding:9px 14px;border:0;border-radius:99px;font-weight:500}nav a:hover,nav a.on{background:#ffffff1f}
+.tools button{border-radius:99px;background:#ffffff1f}.tools #bMotion.off{color:#000}
+#top{background:radial-gradient(60% 75% at 76% 52%,#1b2a8f 0,#0a1040 45%,#000 100%)}
+#top h1{font-size:clamp(60px,9vw,136px);font-weight:700;font-stretch:normal;letter-spacing:-.055em;line-height:.9}
+#top .lead{color:#c9ccd4}.avail{color:#c9ccd4}.avail::before{border-radius:50%;background:#7c90ff}
+.stages{gap:8px}.stages button{border-top-width:2px;border-color:#ffffff33;color:#a9adb8;font-weight:600}.stages button::before{top:-2px;height:2px}.stages .on{color:#fff}#cap{color:#c9ccd4}
+.pic{border-radius:var(--r);background:linear-gradient(160deg,#7c90ff,#3f5bff 55%,#1b2a8f)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums div{background:var(--tint);border-radius:22px;padding:22px}.nums b{color:var(--ink);font-weight:700;font-size:clamp(34px,4vw,52px);letter-spacing:-.05em}
+.chips button,.fil button{border:0;border-radius:99px;padding:0 18px;font-weight:500}
+.chips button:hover{background:var(--line)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#jobs{background:var(--bg);border-radius:var(--r);padding:10px 28px}
+.axis{margin:0 28px 0 328px}.job:first-child{border:0}.job b{font-weight:600}
+.track{height:14px;background:var(--tint);border-radius:99px}
+.bar,[data-theme=dark] .bar{background:var(--ink);border-radius:99px;min-width:14px}
+.job>button:hover .bar,.job.open .bar,.filter .job.hit .bar{background:var(--accent)}
+.filter .job:not(.hit) .bar{background:var(--ink)}
+:root:not([data-theme=dark]) .filter .job.hit .bar{box-shadow:none}
+#services{background:#000}
+.srv{gap:16px}.srv>div{background:var(--card);border-radius:var(--r);padding:32px}.srv p{color:#a9adb8}
+.srv .b{fill:#565b68}.srv .c{fill:#5f78ff}.srv .l{stroke:#565b68}
+#projects{background:var(--bg);color:var(--ink)}
+.fil button,.arr{border:0;background:var(--tint)}.fil button[aria-pressed=true],.arr:hover{background:var(--ink);color:var(--bg)}
+.arr{border-radius:50%;height:56px}.proj .im{border-radius:var(--r);background:var(--tint)}.proj p{color:var(--soft)}.rail{scrollbar-color:var(--line) transparent}
+#certs{padding-top:0}#certs .w{gap:16px}#certs .w>div{background:var(--tint);border-radius:var(--r);padding:clamp(24px,3.4vw,44px)}#certs h2{font-size:clamp(30px,3.6vw,48px)}
+.li time{color:var(--soft);font-weight:500}.li b{font-weight:600}
+#contact{background:#000;color:#fff}#contact .w>div>p{color:#c9ccd4}#contact h2{font-size:clamp(44px,6.4vw,92px)}.ways a{text-decoration-color:#ffffff55}
+form{background:var(--card);border-radius:var(--r);padding:clamp(20px,2.6vw,36px)}label{color:#c9ccd4;font-weight:500}
+form input,form select,form textarea{border:1px solid #6f7480;border-radius:16px;background:#232529;color:#fff;color-scheme:dark}
+#contact :focus-visible{outline-color:#8ea0ff}.motion #send.busy::after{background:var(--accent)}
+@media(max-width:860px){.axis{margin-left:20px;margin-right:20px}#jobs{padding:6px 20px}}
+@media(max-width:600px){h2{font-size:40px}.nums{gap:8px}.nums div{padding:16px 14px}.nums span{font-size:13px;line-height:1.35}.srv>div{padding:26px}}
+</style>
 <script>
 {
 // Pour modifier un texte : [français, anglais]
@@ -347,12 +391,12 @@ const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
   if(e.target.id==='nums'&&motion&&!seen.has(e.target)){seen.add(e.target);const t0=performance.now(),bs=[...e.target.querySelectorAll('b')];
     (function up(t){const k=Math.min(1,Math.max(0,(t-t0)/1100)),z=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(b.dataset.n*z)+'+');if(k<1)requestAnimationFrame(up)})(t0)}}),{threshold:.35});
-function watch(){document.querySelectorAll('h2,.job>button,#nums').forEach(e=>io.observe(e))}
+function watch(){document.querySelectorAll('h2,.job>button,#nums,.srv>div').forEach(e=>io.observe(e))}
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
 document.querySelectorAll('section').forEach(s=>spy.observe(s));
 
 /* ---------- Nuage de données de l'accueil ---------- */
-const cv=$('cv'),cx=cv.getContext('2d'),COL=['#ffffff','#ffd21f','#ff8a75','#9aa4ff'];
+const cv=$('cv'),cx=cv.getContext('2d'),COL=['#ffffff','#5f78ff','#a9b6ff','#6b7080'];
 let W,H,B,P=[],raf=0,vis=true,last=0,clock=0,mx=-999,my=-999,bars=[],barT=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function size(){
